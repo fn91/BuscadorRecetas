@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recetario — Modo Oscuro</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>🍲 Recetario</h1>
+
+    <div class="searchbar">
+      <input id="inpQuery" type="search" placeholder="Buscar recetas (ej. pollo, pasta, arroz)" aria-label="Buscar recetas">
+    </div>
+
+    <div class="filters" role="group" aria-label="Controles">
+      <label>Orden:
+        <select id="selSort" aria-label="Orden">
+          <option value="az">A → Z</option>
+          <option value="za">Z → A</option>
+        </select>
+      </label>
+      <label><input id="chkFavsOnly" type="checkbox"> Sólo favoritos</label>
+      <button id="btnSearch" class="primary">Buscar</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="results" aria-live="polite">
+      <h2 class="section-title">Resultados</h2>
+      <div id="loading" class="loading" hidden>Cargando…</div>
+      <div id="empty" class="empty" hidden>Busca una receta para comenzar.</div>
+      <div id="grid" class="grid" aria-label="Resultados de recetas"></div>
+    </section>
+
+    <aside class="sidebar">
+      <h2 class="section-title">⭐ Favoritos</h2>
+      <ul id="favList" class="fav-list" aria-label="Lista de favoritos"></ul>
+      <button id="btnClearFavs" class="ghost small">Limpiar favoritos</button>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <small>Datos de <a href="https://www.themealdb.com/" target="_blank" rel="noopener">TheMealDB</a>. Guardamos favoritos en tu navegador.</small>
+  </footer>
+</body>
+</html>
