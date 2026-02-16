@@ -128,3 +128,115 @@ button.ghost{ background:transparent }
   .layout{ grid-template-columns: 1fr; }
   .sidebar{ order:-1 }
 }
+
+/* =========================================================
+   Mejoras de Responsividad (Mobile-First)
+   ========================================================= */
+
+@media (max-width: 768px) {
+  /* Topbar: Apilado vertical para mejor uso del espacio */
+  .topbar {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px 16px;
+    position: sticky; /* Se mantiene pegajoso pero más compacto */
+  }
+
+  .topbar h1 {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 2px;
+  }
+
+  .searchbar {
+    width: 100%;
+  }
+
+  .searchbar input {
+    font-size: 16px; /* Evita que iOS haga zoom al enfocar */
+    padding: 12px;
+  }
+
+  /* Filtros: Ajuste para pantallas táctiles */
+  .filters {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .filters label {
+    font-size: 14px;
+    background: rgba(255,255,255,0.03);
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+    min-width: 140px;
+    border: 1px solid var(--line);
+  }
+
+  #btnSearch {
+    width: 100%;
+    height: 46px;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* Layout: Ajuste de espaciado */
+  .layout {
+    padding: 10px;
+    gap: 16px;
+  }
+
+  .sidebar {
+    padding: 12px;
+  }
+
+  /* Ajustamos la lista de favoritos para que no ocupe toda la pantalla vertical */
+  .fav-list {
+    max-height: 180px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  /* Grid: Una sola columna clara en móvil */
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card .body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar h1 { font-size: 1.3rem; }
+  
+  .filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  #btnSearch {
+    grid-column: span 2;
+  }
+
+  /* Acciones de la tarjeta: botones más grandes para dedos */
+  .card .actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card .actions a, 
+  .card .actions button {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 12px;
+  }
+}
